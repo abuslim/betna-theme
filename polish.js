@@ -28,5 +28,72 @@
   }
   var n=0;
   function loop(){ try{fix();}catch(e){} if(++n<25) setTimeout(loop,400); }
-  if(document.readyState!=='loading') loop(); else document.addEventListener('DOMContentLoaded',loop);
+  if(document.readyState!=='loading') loop(); else document.addEventListener('DOMContentLoaded', loop);
+})();
+
+/* betna mobile ux fixes 2026-12-19 - desktop untouched, idempotent */
+(function(){
+  if(window.__betnaMobFix) return; window.__betnaMobFix=1;
+  var d=document.documentElement;
+  var CSS="@media (max-width:767px){"
+    + "#betna-ai label.launch{left:auto!important;right:12px!important;top:auto!important;bottom:calc(55px + 14px + env(safe-area-inset-bottom))!important;width:56px!important;height:66px!important}"
+    + "#betna-ai label.launch video,#betna-ai label.launch img{width:100%!important;height:100%!important;object-fit:contain!important}"
+    + "html.betna-product #betna-ai label.launch{bottom:calc(63px + 14px + env(safe-area-inset-bottom))!important}"
+    + "html.betna-product .ab-mobile-bottom-nav{display:none!important}"
+    + "html.betna-product #abx-sticky.abx-on{bottom:0!important}"
+    + "html.betna-cart-open #abx-sticky{display:none!important}"
+    + "html.betna-cart-open #betna-ai label.launch{display:none!important}"
+    + "html.betna-typing .checkout_button{position:static!important;transform:none!important}"
+    + "}";
+  if(!document.getElementById('betna-mobile-fix')){
+    var st=document.createElement('style'); st.id='betna-mobile-fix'; st.textContent=CSS; document.head.appendChild(st);
+  }
+  function isProduct(){ return /^\/products\//.test(location.pathname||''); }
+  function cartOpen(){ return !!document.querySelector('[id^="headlessui-dialog-"]'); }
+  function tick(){
+    d.classList.toggle('betna-product', isProduct());
+    d.classList.toggle('betna-cart-open', cartOpen());
+  }
+  tick(); setInterval(tick, 600);
+  document.addEventListener('focusin', function(e){
+    var t=e.target;
+    if(t && /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)) d.classList.add('betna-typing');
+  }, true);
+  document.addEventListener('focusout', function(){ d.classList.remove('betna-typing'); }, true);
+  var AR={"Cart":"السلة","Wishlist":"المفضلة","Search":"بحث","Add to cart":"أضف للسلة","Quick view":"نظرة سريعة","Previous":"السابق","Next":"التالي","Previous page":"السابق","Next page":"التالي","quantity":"الكمية","Remove item":"حذف المنتج","Close panel":"إغلاق","Dark mode":"الوضع الداكن","Subscribe":"اشترك","Close":"إغلاق","Mobile toolbar":"شريط التنقل","Open cart":"افتح السلة"};
+  function labels(){
+    var els=document.querySelectorAll('[aria-label]');
+    for(var i=0;i<els.length;i++){
+      var v=els[i].getAttribute('aria-label'); if(!v) continue;
+      var k=AR[v]||AR[v.trim()];
+      if(k) els[i].setAttribute('aria-label',k);
+    }
+  }
+  var TXT=[["اجمالي المنتجات","إجمالي المنتجات"],["يرجى اختيار المدينة","يرجى اختيار المحافظة"]];
+  function texts(){
+    var w=document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null), n;
+    while((n=w.nextNode())){
+      var t=n.nodeValue; if(!t||t.length>80) continue;
+      for(var i=0;i<TXT.length;i++){ if(t.indexOf(TXT[i][0])>-1){ t=t.split(TXT[i][0]).join(TXT[i][1]); n.nodeValue=t; } }
+    }
+  }
+  var NEWS='اشترك في النشرة الإخبارية وتابع كل جديد في بيتنا';
+  function footer(){
+    var els=document.querySelectorAll('.ab-footer-newsletter-desc');
+    for(var i=0;i<els.length;i++){
+      if(els[i].textContent.trim()!==NEWS) els[i].textContent=NEWS;
+    }
+  }
+  function sort(){
+    try{
+      var p=location.pathname||'';
+      if(!/^\/collections(\/|$)/.test(p)) return;
+      if(/[?&]sort=/.test(location.search||'')) return;
+      history.replaceState(null,'',p+(location.search?location.search+'&':'?')+'sort=created_at%2Cdesc');
+    }catch(e){}
+  }
+  sort();
+  var n=0;
+  function loop(){ try{labels(); footer(); if(n<12) texts();}catch(e){} if(++n<25) setTimeout(loop,500); }
+  if(document.readyState!=='loading') loop(); else document.addEventListener('DOMContentLoaded', loop);
 })();
