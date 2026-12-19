@@ -23,7 +23,7 @@
     'html body .ab-announce::after{content:"· كل سنة وأنتم طيبين";color:var(--nyc);font-size:12.5px;font-weight:700;line-height:1.4;text-align:center}',
     '@media(max-width:600px){html body .ab-announce::after{font-size:11px}html body .ab-announce{padding:5px 10px!important;gap:2px 6px;min-height:34px}}',
     /* banner */
-    '#ny-hero{position:relative;overflow:hidden;margin:14px 12px 4px;border-radius:20px;padding:30px 18px 26px;text-align:center;direction:rtl;background:radial-gradient(115% 85% at 80% 4%,rgba(227,193,105,.34) 0%,rgba(227,193,105,0) 58%),linear-gradient(165deg,#A3242C 0%,#8A1A20 48%,#6E1116 100%);border:1px solid rgba(227,193,105,.62);box-shadow:0 14px 34px rgba(110,17,22,.30),inset 0 1px 0 rgba(252,239,216,.12);font-family:inherit}',
+    '#ny-hero{position:relative;overflow:hidden;max-width:1000px;margin:14px auto 4px;border-radius:20px;padding:30px 18px 26px;text-align:center;direction:rtl;background:radial-gradient(115% 85% at 80% 4%,rgba(227,193,105,.34) 0%,rgba(227,193,105,0) 58%),linear-gradient(165deg,#A3242C 0%,#8A1A20 48%,#6E1116 100%);border:1px solid rgba(227,193,105,.62);box-shadow:0 14px 34px rgba(110,17,22,.30),inset 0 1px 0 rgba(252,239,216,.12);font-family:inherit}',
     '#ny-hero::before{content:"";position:absolute;inset:6px;border:1px solid rgba(227,193,105,.34);border-radius:14px;pointer-events:none}',
     '#ny-hero .ny-garland{position:absolute;top:0;left:0;right:0;height:12px;background-image:radial-gradient(circle at 7px 5px,rgba(227,193,105,.95) 0 2.2px,rgba(227,193,105,0) 2.8px);background-size:18px 12px;background-repeat:repeat-x;opacity:.9}',
     '#ny-hero .ny-tree{position:absolute;bottom:12px;inset-inline-start:12px;width:40px;height:auto;opacity:.95;filter:drop-shadow(0 3px 8px rgba(0,0,0,.25))}',
@@ -39,7 +39,7 @@
     '#ny-hero .ny-unit{font-size:clamp(15px,3.4vw,20px);font-weight:700;color:var(--nyc)}',
     '#ny-hero .ny-sub{position:relative;margin:8px 0 0;font-size:clamp(11px,2.8vw,13px);color:rgba(252,239,216,.8);letter-spacing:.02em}',
     '#ny-hero.ny-day .ny-count,#ny-hero.ny-day .ny-sub,#ny-hero.ny-day .ny-rule{display:none}',
-    '@media(max-width:600px){#ny-hero{margin:10px 10px 2px;padding:26px 14px 22px;border-radius:16px}#ny-hero::before{inset:5px;border-radius:12px}#ny-hero .ny-kicker{font-size:11px;margin-bottom:8px}#ny-hero .ny-rule{margin:11px auto 10px;width:64px}#ny-hero .ny-tree{width:32px;bottom:10px;inset-inline-start:10px}#ny-hero .ny-star.s1{font-size:13px;top:14px;inset-inline-end:12px}#ny-hero .ny-star.s3{bottom:14px;inset-inline-end:14px}}',
+    '@media(max-width:600px){#ny-hero{margin:10px 10px 2px;max-width:none;padding:26px 14px 22px;border-radius:16px}#ny-hero::before{inset:5px;border-radius:12px}#ny-hero .ny-kicker{font-size:11px;margin-bottom:8px}#ny-hero .ny-rule{margin:11px auto 10px;width:64px}#ny-hero .ny-tree{width:32px;bottom:10px;inset-inline-start:10px}#ny-hero .ny-star.s1{font-size:13px;top:14px;inset-inline-end:12px}#ny-hero .ny-star.s3{bottom:14px;inset-inline-end:14px}}',
     /* gold carried through the page */
     'html body .ab-pgrid-price,html body .ab-plist-price,html body .ab-pgrid-price-row,html body .ab-currency{color:#8E6A16!important}',
     'html body .ab-plist-title,html body .ab-pgrid-title,html body .abx-house-title{color:#8E6A16!important}',
