@@ -35,6 +35,12 @@
     '#ny-hero .ny-sub{margin:6px 0 0;font-size:clamp(11px,1.2vw,13px);font-weight:400;color:rgba(252,239,216,.85);text-shadow:0 2px 8px rgba(0,0,0,.5)}',
     '#ny-hero.ny-day .ny-count,#ny-hero.ny-day .ny-sub,#ny-hero.ny-day .ny-rule{display:none}',
     '@media(max-width:600px){#ny-hero{max-width:none;margin:10px 10px 2px;border-radius:14px;aspect-ratio:780/460;background-image:url("' + BASE + 'ny-780.png");background-position:center}#ny-hero .ny-scrim{background:linear-gradient(270deg,rgba(58,4,8,.9) 0%,rgba(58,4,8,.72) 40%,rgba(58,4,8,.3) 66%,rgba(58,4,8,.05) 82%)}#ny-hero .ny-txt{right:5%;left:34%;width:auto;padding:0}#ny-hero .ny-kicker{font-size:10px;letter-spacing:.28em;margin-bottom:5px}#ny-hero .ny-title{font-size:21px;line-height:1.35}#ny-hero .ny-rule{width:52px;margin:7px 0 6px}#ny-hero .ny-count{gap:9px}#ny-hero .ny-cell{min-width:26px}#ny-hero .ny-v{font-size:19px}#ny-hero .ny-l{font-size:8px;margin-top:2px}#ny-hero .ny-sub{display:none}}',
+    '#ny-bar{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;padding:7px 12px;direction:rtl;font-family:"Cairo",system-ui,sans-serif;background:linear-gradient(180deg,#A3242C,#7A1418);border-bottom:1px solid rgba(227,193,105,.75);box-shadow:0 4px 12px rgba(90,10,16,.18)}',
+    '#ny-bar .ny-b-txt{font-size:13px;font-weight:700;color:#FCEFD8;white-space:nowrap}',
+    '#ny-bar .ny-b-cd{display:flex;align-items:center;gap:3px;font-size:13px;font-weight:900;color:#E3C169;font-variant-numeric:tabular-nums;font-feature-settings:"tnum";white-space:nowrap}',
+    '#ny-bar .ny-b-cd b{font-weight:900;color:#E3C169}',
+    '#ny-bar .ny-b-sep{color:rgba(252,239,216,.5);margin:0 2px}',
+    '@media(max-width:600px){#ny-bar{gap:6px;padding:6px 8px}#ny-bar .ny-b-txt{font-size:11px}#ny-bar .ny-b-cd{font-size:11px}}',
     'html body .ab-pgrid-price,html body .ab-plist-price,html body .ab-pgrid-price-row,html body .ab-currency{color:#8E6A16!important}',
     'html body .ab-plist-title,html body .ab-pgrid-title,html body .abx-house-title{color:#8E6A16!important}',
     'html body .ab-plist-title::after,html body .ab-pgrid-title::after{content:"";display:block;width:54px;height:2px;background:var(--nyg2);margin:10px auto 0;border-radius:2px}',
@@ -46,18 +52,47 @@
   ].join('\n');
 
   var timer = null;
-  function paint(hero) {
+  function paintAll() {
     var p = left();
-    if (!p) { hero.classList.add('ny-day'); if (timer) { clearInterval(timer); timer = null; } return; }
-    hero.classList.remove('ny-day');
+    if (!p) {
+      var hs = document.querySelectorAll('#ny-hero');
+      for (var x = 0; x < hs.length; x++) hs[x].classList.add('ny-day');
+      var bs = document.querySelectorAll('#ny-bar');
+      for (var y = 0; y < bs.length; y++) bs[y].style.display = 'none';
+      if (timer) { clearInterval(timer); timer = null; }
+      return;
+    }
     var map = { d: String(p.d), h: pad2(p.h), m: pad2(p.m), s: pad2(p.s) };
-    var cells = hero.querySelectorAll('.ny-v');
+    var cells = document.querySelectorAll('#ny-hero .ny-v, #ny-bar .ny-v');
     for (var i = 0; i < cells.length; i++) {
       var k = cells[i].getAttribute('data-k');
       if (map[k] !== undefined) cells[i].textContent = ar(map[k]);
     }
   }
+  function isHome() {
+    var p = (location.pathname || '/').replace(/\/+$/, '');
+    return p === '' || p === '/' || p === '/home';
+  }
+  function buildBar() {
+    if (document.getElementById('ny-bar')) return true;
+    var header = document.querySelector('.ab-header');
+    if (!header || !header.parentNode) return false;
+    var bar = document.createElement('div');
+    bar.id = 'ny-bar';
+    bar.setAttribute('aria-label', 'كل سنة وأنتم طيبين');
+    bar.innerHTML = '<span class="ny-b-txt">كل سنة وأنتم طيبين</span>' +
+      '<span class="ny-b-cd"><b class="ny-v" data-k="d">٠</b><span>يوم</span><span class="ny-b-sep">·</span>' +
+      '<b class="ny-v" data-k="h">٠٠</b>:<b class="ny-v" data-k="m">٠٠</b>:<b class="ny-v" data-k="s">٠٠</b></span>';
+    header.parentNode.insertBefore(bar, header.nextSibling);
+    return true;
+  }
   function build() {
+    if (!isHome()) {
+      if (!buildBar()) return false;
+      paintAll();
+      if (!timer) timer = setInterval(paintAll, 1000);
+      return true;
+    }
     var host = document.querySelector('#abx-house');
     if (!host || !host.parentNode) return false;
     var hero = document.getElementById('ny-hero');
@@ -78,8 +113,8 @@
         '<p class="ny-sub">فاضل على السنة الجديدة</p></div>';
       host.parentNode.insertBefore(hero, host);
     }
-    paint(hero);
-    if (!timer) timer = setInterval(function () { paint(hero); }, 1000);
+    paintAll();
+    if (!timer) timer = setInterval(paintAll, 1000);
     return true;
   }
 
