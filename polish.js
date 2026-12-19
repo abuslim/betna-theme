@@ -1,6 +1,6 @@
 /* betna polish 2026-12-19 */
 (function(){
-  var css = "body.is-wishlist-page .content_container.flex{justify-content:center!important;align-items:center!important;flex-direction:column!important;gap:10px!important;text-align:center!important}"
+  var css = "body.is-wishlist-page .content_container.flex{display:flex!important;justify-content:center!important;align-items:center!important;flex-direction:column!important;gap:10px!important;text-align:center!important}"
     + "body.is-wishlist-page .abx-wish-sub{font-size:16px!important;color:#6b7280!important;font-weight:500!important}"
     + "body.is-wishlist-page .abx-wish-cta{display:inline-block;margin-top:8px;padding:13px 34px;border-radius:999px;background:#1F6B4F;color:#fff!important;font-weight:700;text-decoration:none;font-size:16px;box-shadow:0 10px 24px rgba(31,107,79,.25)}"
     + "@media(min-width:768px){"
@@ -25,5 +25,7 @@
       }
     }
   }
-  if(document.readyState!=='loading') fix(); else document.addEventListener('DOMContentLoaded',fix);
+  var n=0;
+  function loop(){ try{fix();}catch(e){} if(++n<25) setTimeout(loop,400); }
+  if(document.readyState!=='loading') loop(); else document.addEventListener('DOMContentLoaded',loop);
 })();
