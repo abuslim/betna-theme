@@ -38,7 +38,7 @@
   var CSS="@media (max-width:767px){"
     + "#betna-ai label.launch{left:auto!important;right:12px!important;top:auto!important;bottom:calc(55px + 14px + env(safe-area-inset-bottom))!important;width:56px!important;height:66px!important}"
     + "#betna-ai label.launch video,#betna-ai label.launch img{width:100%!important;height:100%!important;object-fit:contain!important}"
-    + "html.betna-product #betna-ai label.launch{bottom:calc(63px + 14px + env(safe-area-inset-bottom))!important}"
+    + "html.betna-product #betna-ai label.launch{display:none!important}"
     + "html.betna-product .ab-mobile-bottom-nav{display:none!important}"
     + "html.betna-product #abx-sticky.abx-on{bottom:0!important}"
     + "html.betna-cart-open #abx-sticky{display:none!important}"
@@ -92,8 +92,23 @@
       history.replaceState(null,'',p+(location.search?location.search+'&':'?')+'sort=created_at%2Cdesc');
     }catch(e){}
   }
+  function forceSort(){
+    try{
+      if(!/^\/collections(\/|$)/.test(location.pathname||'')) return true;
+      if((location.search||'').indexOf('sort=created_at')<0) return true;
+      var btns=[].slice.call(document.querySelectorAll('button')).filter(function(b){return /الأعلى تقييما|الأحدث|الأقدم|الأقل سعرا|الأعلى سعرا/.test(b.textContent||'');});
+      if(!btns.length) return false;
+      if(btns[0].textContent.replace(/\s+/g,' ').trim()==='الأحدث') return true;
+      btns[0].click();
+      setTimeout(function(){
+        var opts=[].slice.call(document.querySelectorAll('li,div[role=menuitem],[role=option],button')).filter(function(e){return e.textContent.trim()==='الأحدث' && e.offsetParent!==null;});
+        if(opts.length) opts[0].click();
+      }, 500);
+      return true;
+    }catch(e){ return true; }
+  }
   sort();
   var n=0;
-  function loop(){ try{labels(); footer(); if(n<12) texts();}catch(e){} if(++n<25) setTimeout(loop,500); }
+  function loop(){ try{labels(); footer(); if(n<12) texts(); if(n<10) forceSort();}catch(e){} if(++n<25) setTimeout(loop,600); }
   if(document.readyState!=='loading') loop(); else document.addEventListener('DOMContentLoaded', loop);
 })();
