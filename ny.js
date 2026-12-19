@@ -10,29 +10,36 @@
     return Math.ceil((target - now) / 86400000);
   }
 
+  var TREE = '<svg class="ny-tree" viewBox="0 0 44 58" aria-hidden="true" fill="none" stroke="#E3C169" stroke-width="2.2" stroke-linejoin="round">' +
+    '<path d="M22 6 L33 22 H11 Z"/><path d="M22 17 L37 36 H7 Z"/><path d="M22 30 L41 50 H3 Z"/>' +
+    '<path d="M22 50 v6"/><path d="M16 56 h12"/>' +
+    '<path d="M22 1.5 l1.6 3.2 3.4.5-2.5 2.4.6 3.4-3.1-1.7-3.1 1.7.6-3.4-2.5-2.4 3.4-.5z" fill="#E3C169" stroke="none"/></svg>';
+
   var CSS = [
-    ':root{--nyg:#E3C169;--nyg2:#B8912F;--nyred:#9B2028;--nyred2:#6E1116;--nyc:#FCEFD8}',
+    ':root{--nyg:#E3C169;--nyg2:#B8912F;--nyred:#A3242C;--nyred2:#6E1116;--nyc:#FCEFD8}',
     /* announcement bar */
-    'html body .ab-announce{display:flex!important;flex-wrap:wrap!important;align-items:center;justify-content:center;gap:4px 9px;background:linear-gradient(180deg,#9B2028,#7A1418)!important;border-bottom:1px solid var(--nyg)!important;padding:6px 12px!important;height:auto!important;min-height:36px;line-height:1.55}',
+    'html body .ab-announce{display:flex!important;flex-wrap:wrap!important;align-items:center;justify-content:center;gap:4px 9px;background:linear-gradient(180deg,#A3242C,#7A1418)!important;border-bottom:1px solid var(--nyg)!important;padding:6px 12px!important;height:auto!important;min-height:36px;line-height:1.55}',
     'html body .ab-announce *{color:var(--nyc)!important}',
     'html body .ab-announce::after{content:"· كل سنة وأنتم طيبين";color:var(--nyc);font-size:12.5px;font-weight:700;line-height:1.4;text-align:center}',
     '@media(max-width:600px){html body .ab-announce::after{font-size:11px}html body .ab-announce{padding:5px 10px!important;gap:2px 6px;min-height:34px}}',
-    /* hero banner */
-    '#ny-hero{position:relative;overflow:hidden;margin:14px 12px 4px;border-radius:20px;padding:26px 18px 24px;text-align:center;direction:rtl;background:radial-gradient(120% 90% at 82% 6%,rgba(227,193,105,.34) 0%,rgba(227,193,105,0) 58%),linear-gradient(165deg,#A3242C 0%,#8A1A20 48%,#6E1116 100%);border:1px solid rgba(227,193,105,.6);box-shadow:0 14px 34px rgba(110,17,22,.30),inset 0 1px 0 rgba(247,235,208,.10);font-family:inherit}',
-    '#ny-hero::before{content:"";position:absolute;inset:6px;border:1px solid rgba(227,193,105,.32);border-radius:14px;pointer-events:none}',
-    '#ny-hero .ny-star{position:absolute;color:var(--nyg);opacity:.85;font-size:15px;line-height:1;pointer-events:none}',
-    '#ny-hero .ny-star.s1{top:14px;inset-inline-start:16px}',
-    '#ny-hero .ny-star.s2{top:20px;inset-inline-end:18px;font-size:12px;opacity:.7}',
-    '#ny-hero .ny-star.s3{bottom:16px;inset-inline-start:24px;font-size:11px;opacity:.6}',
+    /* banner */
+    '#ny-hero{position:relative;overflow:hidden;margin:14px 12px 4px;border-radius:20px;padding:30px 18px 26px;text-align:center;direction:rtl;background:radial-gradient(115% 85% at 80% 4%,rgba(227,193,105,.34) 0%,rgba(227,193,105,0) 58%),linear-gradient(165deg,#A3242C 0%,#8A1A20 48%,#6E1116 100%);border:1px solid rgba(227,193,105,.62);box-shadow:0 14px 34px rgba(110,17,22,.30),inset 0 1px 0 rgba(252,239,216,.12);font-family:inherit}',
+    '#ny-hero::before{content:"";position:absolute;inset:6px;border:1px solid rgba(227,193,105,.34);border-radius:14px;pointer-events:none}',
+    '#ny-hero .ny-garland{position:absolute;top:0;left:0;right:0;height:12px;background-image:radial-gradient(circle at 7px 5px,rgba(227,193,105,.95) 0 2.2px,rgba(227,193,105,0) 2.8px);background-size:18px 12px;background-repeat:repeat-x;opacity:.9}',
+    '#ny-hero .ny-tree{position:absolute;bottom:12px;inset-inline-start:12px;width:40px;height:auto;opacity:.95;filter:drop-shadow(0 3px 8px rgba(0,0,0,.25))}',
+    '#ny-hero .ny-star{position:absolute;color:var(--nyg);opacity:.9;line-height:1;pointer-events:none}',
+    '#ny-hero .ny-star.s1{top:16px;inset-inline-end:16px;font-size:15px}',
+    '#ny-hero .ny-star.s2{top:34px;inset-inline-end:30px;font-size:10px;opacity:.65}',
+    '#ny-hero .ny-star.s3{bottom:18px;inset-inline-end:22px;font-size:12px;opacity:.7}',
     '#ny-hero .ny-kicker{position:relative;margin:0 0 10px;font-size:12px;font-weight:700;letter-spacing:.18em;color:var(--nyg);text-transform:uppercase}',
-    '#ny-hero .ny-title{position:relative;margin:0;font-size:clamp(25px,5.2vw,42px);font-weight:800;line-height:1.25;color:var(--nyc);text-shadow:0 2px 18px rgba(227,193,105,.3)}',
+    '#ny-hero .ny-title{position:relative;margin:0;font-size:clamp(25px,5.2vw,42px);font-weight:800;line-height:1.28;color:var(--nyc);text-shadow:0 2px 18px rgba(227,193,105,.35)}',
     '#ny-hero .ny-rule{position:relative;width:78px;height:2px;margin:14px auto 12px;background:linear-gradient(90deg,transparent,var(--nyg),transparent)}',
     '#ny-hero .ny-count{position:relative;display:flex;align-items:baseline;justify-content:center;gap:8px}',
-    '#ny-hero .ny-num{font-size:clamp(46px,11vw,76px);font-weight:800;line-height:1;color:var(--nyg);letter-spacing:.02em;text-shadow:0 6px 24px rgba(227,193,105,.4)}',
+    '#ny-hero .ny-num{font-size:clamp(48px,11.5vw,78px);font-weight:800;line-height:1;color:var(--nyg);letter-spacing:.02em;text-shadow:0 6px 24px rgba(227,193,105,.45)}',
     '#ny-hero .ny-unit{font-size:clamp(15px,3.4vw,20px);font-weight:700;color:var(--nyc)}',
-    '#ny-hero .ny-sub{position:relative;margin:8px 0 0;font-size:clamp(11px,2.8vw,13px);color:rgba(247,235,208,.78);letter-spacing:.02em}',
+    '#ny-hero .ny-sub{position:relative;margin:8px 0 0;font-size:clamp(11px,2.8vw,13px);color:rgba(252,239,216,.8);letter-spacing:.02em}',
     '#ny-hero.ny-day .ny-count,#ny-hero.ny-day .ny-sub,#ny-hero.ny-day .ny-rule{display:none}',
-    '@media(max-width:600px){#ny-hero{margin:10px 10px 2px;padding:22px 14px 20px;border-radius:16px}#ny-hero::before{inset:5px;border-radius:12px}#ny-hero .ny-kicker{font-size:11px;margin-bottom:8px}#ny-hero .ny-rule{margin:11px auto 10px;width:64px}}',
+    '@media(max-width:600px){#ny-hero{margin:10px 10px 2px;padding:26px 14px 22px;border-radius:16px}#ny-hero::before{inset:5px;border-radius:12px}#ny-hero .ny-kicker{font-size:11px;margin-bottom:8px}#ny-hero .ny-rule{margin:11px auto 10px;width:64px}#ny-hero .ny-tree{width:32px;bottom:10px;inset-inline-start:10px}#ny-hero .ny-star.s1{font-size:13px;top:14px;inset-inline-end:12px}#ny-hero .ny-star.s3{bottom:14px;inset-inline-end:14px}}',
     /* gold carried through the page */
     'html body .ab-pgrid-price,html body .ab-plist-price,html body .ab-pgrid-price-row,html body .ab-currency{color:#8E6A16!important}',
     'html body .ab-plist-title,html body .ab-pgrid-title,html body .abx-house-title{color:#8E6A16!important}',
@@ -54,7 +61,8 @@
       hero = document.createElement('section');
       hero.id = 'ny-hero';
       hero.setAttribute('aria-label', 'كل سنة وأنتم طيبين');
-      hero.innerHTML = '<span class="ny-star s1">✦</span><span class="ny-star s2">✧</span><span class="ny-star s3">✦</span>' +
+      hero.innerHTML = '<div class="ny-garland"></div>' + TREE +
+        '<span class="ny-star s1">✦</span><span class="ny-star s2">✧</span><span class="ny-star s3">✦</span>' +
         '<p class="ny-kicker">بيتنا</p>' +
         '<h2 class="ny-title">كل سنة وأنتم طيبين</h2>' +
         '<div class="ny-rule"></div>' +
