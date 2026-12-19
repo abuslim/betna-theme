@@ -4,6 +4,7 @@
     + "body.is-wishlist-page .abx-wish-sub{font-size:16px!important;color:#6b7280!important;font-weight:500!important}"
     + "body.is-wishlist-page .abx-wish-cta{display:inline-block;margin-top:8px;padding:13px 34px;border-radius:999px;background:#1F6B4F;color:#fff!important;font-weight:700;text-decoration:none;font-size:16px;box-shadow:0 10px 24px rgba(31,107,79,.25)}"
     + "@media(min-width:768px){"
+    + "#betna-open:checked ~ .launch{left:24px!important;top:auto!important;bottom:24px!important}"
     + "#betna-ai .stage{background:rgba(10,20,28,.28)!important}"
     + "#betna-ai .holo{inset:auto 24px 96px auto!important;width:430px!important;height:min(660px,calc(100vh - 150px))!important;border-radius:20px!important;overflow:hidden!important;background:rgba(8,26,36,.97)!important;border:1px solid rgba(120,220,255,.18)!important;box-shadow:0 24px 60px rgba(0,0,0,.38)!important}"
     + "#betna-ai .holo iframe{display:block!important;width:100%!important;height:100%!important}"
